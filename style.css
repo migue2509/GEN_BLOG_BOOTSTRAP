@@ -1,6 +1,6 @@
-/* ===========================
-        ESTILOS GENERALES
-=========================== */
+/* ==================================================
+                RESET Y VARIABLES
+================================================== */
 
 *{
     margin:0;
@@ -8,326 +8,1042 @@
     box-sizing:border-box;
 }
 
+:root{
+
+    --primary:#0099ff;
+    --secondary:#00d2ff;
+    --dark:#001f3f;
+    --dark-blue:#002850;
+    --medium:#005c8a;
+    --light-blue:#0083b0;
+    --white:#ffffff;
+    --text:#d0e1fd;
+
+    --radius:18px;
+    --shadow:0 10px 30px rgba(0,0,0,.15);
+
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
 body{
-    font-family:Arial, Helvetica, sans-serif;
-    background:#f4f4f4;
-    color:#333;
-    padding-top:80px;
+
+    background:linear-gradient(135deg,#0099ff 0%,#005c8a 55%,#001f3f 100%);
+    min-height:100vh;
+
+    color:var(--white);
+
+    font-family:"Inter",sans-serif;
+
+    padding-top:110px;
+
 }
 
-main {
-    width: 100%;
-    
-    margin-top: 90px;
-    box-sizing: border-box;
+/* ==================================================
+                    TIPOGRAFÍA
+================================================== */
+
+h1{
+
+    font-family:"Playfair Display",serif;
+    font-size:3rem;
+    font-weight:700;
+    margin-bottom:20px;
+
 }
 
-h1 {
-    font-family: "Playfair Display", serif;
-    font-weight: 700;
+h2{
+
+    font-family:"Poppins",sans-serif;
+    font-size:2rem;
+    font-weight:600;
+    margin-bottom:15px;
+
 }
 
-h2 {
-    font-family: "Poppins", sans-serif;
-    font-weight: 600;
+h3,
+h4,
+h5{
+
+    font-family:"Poppins",sans-serif;
+    font-weight:600;
+
 }
 
-h3 {
-    font-family: "Poppins", sans-serif;
-    font-weight: 500;
+p{
+
+    color:var(--text);
+    line-height:1.8;
+
 }
 
-p {
-    font-family: "Inter", sans-serif;
-    font-weight: 400;
+a{
+
+    text-decoration:none;
+    transition:.3s;
+
 }
 
-/* ===========================
-            MENU
-=========================== */
+img{
 
-.menu{
-    background:#1e293b;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:15px 40px;
+    max-width:100%;
+    display:block;
 
-    position:fixed;
-    top:0;
+}
+
+section{
+
+    margin-bottom:90px;
+
+}
+
+/* ==================================================
+                    NAVBAR
+================================================== */
+
+.navbar{
+
+    background:linear-gradient(135deg,var(--secondary),var(--light-blue));
+
+    backdrop-filter:blur(12px);
+
+    border-radius:50px;
+
+    margin:15px;
+
+    padding:12px 30px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.18);
+
+}
+
+.navbar-brand{
+
+    color:var(--white);
+
+    font-weight:700;
+
+    font-family:"Poppins",sans-serif;
+
+}
+
+.navbar-brand:hover{
+
+    color:#eefcff;
+
+}
+
+.navbar-nav .nav-link{
+
+    color:#eefcff;
+
+    margin:0 10px;
+
+    font-weight:500;
+
+    position:relative;
+
+}
+
+.navbar-nav .nav-link:hover{
+
+    color:white;
+
+}
+
+.navbar-nav .nav-link::after{
+
+    content:"";
+
+    position:absolute;
+
     left:0;
+
+    bottom:-6px;
+
+    width:0;
+
+    height:3px;
+
+    background:white;
+
+    border-radius:10px;
+
+    transition:.3s;
+
+}
+
+.navbar-nav .nav-link:hover::after{
+
     width:100%;
-    z-index:1000;
+
 }
 
-.menu img{
-    width:170px;
+.navbar-nav .nav-link.active{
+
+    color:white;
+
 }
 
-.menu ul{
-    list-style:none;
+.navbar-nav .nav-link.active::after{
+
+    width:100%;
+
+}
+
+.navbar-toggler{
+
+    border:none;
+
+}
+
+.navbar-toggler:focus{
+
+    box-shadow:none;
+
+}
+
+.navbar-toggler-icon{
+
+    filter:invert(1);
+
+}
+
+/* ==================================================
+                    HERO
+================================================== */
+
+.hero{
+
+    padding:70px 20px;
+
+    text-align:center;
+
+}
+
+.hero h1{
+
+    max-width:900px;
+
+    margin:auto;
+
+}
+
+.hero p{
+
+    font-size:1.2rem;
+
+    max-width:750px;
+
+    margin:25px auto;
+
+}
+
+.hero .btn{
+
+    margin-top:15px;
+
+}
+
+/* ==================================================
+                    BOTONES
+================================================== */
+
+.btn{
+
+    border-radius:50px;
+
+    padding:12px 28px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.btn-success{
+
+    background:linear-gradient(90deg,var(--secondary),var(--primary));
+
+    border:none;
+
+}
+
+.btn-success:hover{
+
+    transform:translateY(-2px);
+
+    background:linear-gradient(90deg,var(--primary),var(--secondary));
+
+}
+
+.btn-outline-success{
+
+    border:2px solid white;
+
+    color:white;
+
+}
+
+.btn-outline-success:hover{
+
+    background:white;
+
+    color:var(--dark);
+
+}
+
+/* ==================================================
+                CONTENEDORES
+================================================== */
+
+.container{
+
+    max-width:1200px;
+
+}
+
+.lead{
+
+    color:var(--text);
+
+}
+
+/* ==================================================
+                    CARRUSEL
+================================================== */
+
+.carousel{
+
+    border-radius:25px;
+
+    overflow:hidden;
+
+    box-shadow:var(--shadow);
+
+}
+
+.carousel img{
+
+    height:500px;
+
+    object-fit:cover;
+
+}
+
+.carousel-caption{
+
+    background:rgba(0,40,80,.65);
+
+    backdrop-filter:blur(10px);
+
+    border-radius:15px;
+
+    padding:20px;
+
+}
+
+.carousel-caption h3{
+
+    color:var(--white);
+
+    margin-bottom:10px;
+
+}
+
+.carousel-caption p{
+
+    color:var(--text);
+
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon{
+
+    background-size:70%;
+
+}
+
+.carousel-indicators button{
+
+    width:12px;
+
+    height:12px;
+
+    border-radius:50%;
+
+    margin:0 5px;
+
+}
+
+/* ==================================================
+                TARJETAS
+================================================== */
+
+.card{
+
+    background:rgba(0,40,80,.45);
+
+    backdrop-filter:blur(12px);
+
+    -webkit-backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    transition:.35s;
+
+    box-shadow:var(--shadow);
+
+    color:var(--white);
+
+}
+
+.card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 18px 35px rgba(0,0,0,.30);
+
+}
+
+.card-img-top{
+
+    height:220px;
+
+    object-fit:cover;
+
+}
+
+.card-body{
+
     display:flex;
+
+    flex-direction:column;
+
+    padding:22px;
+
 }
 
-.menu li{
-    margin-left:25px;
- CSS
-/* Fondo general de la página con el degradado característico */
-body {
-  background: linear-gradient(135deg, #0099ff 0%, #005c8a 50%, #001f3f 100%);
-  min-height: 100vh;
-  color: #ffffff;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+.card-title{
+
+    color:white;
+
+    margin-bottom:15px;
+
+    font-size:1.2rem;
+
 }
 
-/* Estilo para las tarjetas (Tarjetas translúcidas al estilo de la imagen) */
-.card {
-  background: rgba(0, 40, 80, 0.45) !important;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
-  color: #ffffff !important;
+.card-text{
+
+    color:var(--text);
+
+    flex-grow:1;
+
 }
 
-/* Forzar fondos internos transparentes para que adopten el look translúcido */
-.card-body.bg-light, 
-.card-body.bg-white {
-  background-color: transparent !important;
-  color: #ffffff !important;
+.card .btn{
+
+    margin-top:20px;
+
 }
 
-/* Tipografías y textos dentro de las tarjetas */
-.card h2 {
-  color: #ffffff !important;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  position: relative;
-  padding-bottom: 8px;
+/* ==================================================
+                    BADGES
+================================================== */
+
+.badge{
+
+    margin-top:6px;
+
+    margin-right:5px;
+
+    border-radius:30px;
+
+    font-size:.75rem;
+
+    font-weight:500;
+
+    padding:6px 10px;
+
 }
 
-/* Línea decorativa bajo los títulos principales (similar a la imagen) */
-.card h2::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 40px;
-  height: 3px;
-  background-color: #00d2ff;
-  border-radius: 2px;
+.text-bg-success{
+
+    background:var(--secondary)!important;
+
+    color:var(--dark)!important;
+
 }
 
-/* Ajustes para párrafos y textos secundarios */
-.text-muted, 
-.text-secondary {
-  color: #d0e1fd !important;
-/* ===========================
-            FIGURE
-=========================== */
+.text-bg-warning{
+
+    background:#ffe082!important;
+
+    color:#333!important;
+
+}
+
+.text-bg-danger{
+
+    background:#ff6b81!important;
+
+}
+
+.text-bg-info{
+
+    background:var(--primary)!important;
+
+}
+
+/* ==================================================
+                    MODALES
+================================================== */
+
+.modal-content{
+
+    background:linear-gradient(
+        180deg,
+        var(--dark-blue),
+        var(--dark)
+    );
+
+    border:none;
+
+    border-radius:20px;
+
+    color:white;
+
+}
+
+.modal-header{
+
+    border-bottom:1px solid rgba(255,255,255,.1);
+
+}
+
+.modal-footer{
+
+    border-top:1px solid rgba(255,255,255,.1);
+
+}
+
+.modal-title{
+
+    font-family:"Poppins",sans-serif;
+
+}
+
+.modal-body h4{
+
+    color:var(--secondary);
+
+    margin-bottom:20px;
+
+}
+
+.modal-body p{
+
+    color:var(--text);
+
+}
+
+.btn-close{
+
+    filter:invert(1);
+
+}
+
+/* ==================================================
+            SECCIONES GENERALES
+================================================== */
+
+.text-center h1,
+.text-center h2{
+
+    margin-bottom:15px;
+
+}
+
+.text-center p{
+
+    max-width:700px;
+
+    margin:auto;
+
+}
+
+/* ==================================================
+                IMÁGENES
+================================================== */
 
 figure{
-    margin-bottom:15px;
+
+    overflow:hidden;
+
+    border-radius:20px;
+
 }
 
 figure img{
-    width:130px;
-    height:130px;
-    border-radius:50%;
-    object-fit:cover;
-    border:3px solid #60a5fa;
+
+    transition:.35s;
+
 }
 
-figcaption{
-    margin-top:10px;
-    font-weight:bold;
+figure:hover img{
+
+    transform:scale(1.05);
+
 }
 
-/* ===========================
-        FOOTER DEL POST
-=========================== */
+/* ==================================================
+                EFECTOS SUAVES
+================================================== */
 
-article.post footer{
-    margin-top:20px;
-    padding-top:15px;
-    border-top:1px solid #ddd;
+.shadow{
+
+    box-shadow:var(--shadow)!important;
+
 }
 
-article.post footer p{
-    color:#2563eb;
-    font-size:14px;
+.rounded{
+
+    border-radius:18px!important;
 }
 
-/* ===========================
-        QUIENES SOMOS
-=========================== */
+/* ==================================================
+                QUIÉNES SOMOS
+================================================== */
 
 .article-quienes,
 .article-porque{
-    background:white;
-    padding:30px;
-    margin-bottom:25px;
-    border-radius:8px;
-    box-shadow:0 2px 8px rgba(0,0,0,.1);
+
+    background:rgba(0,40,80,.45);
+
+    backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    border-radius:20px;
+
+    padding:35px;
+
+    margin-bottom:30px;
+
+    box-shadow:var(--shadow);
+
 }
 
 .parrafo-quienes,
 .parrafo-porque{
-    margin-bottom:15px;
+
+    color:var(--text);
+
     text-align:justify;
-    line-height:1.7;
+
+    margin-bottom:18px;
+
 }
 
 .titulo-porque,
 .titulo-conquefin{
-    margin:30px 0 15px;
-    color:#1e293b;
+
+    color:white;
+
+    margin:40px 0 20px;
+
 }
 
 main ul{
-    margin-left:25px;
-    margin-top:15px;
+
+    padding-left:25px;
+
 }
 
 main li{
-    margin-bottom:10px;
-    line-height:1.6;
+
+    color:var(--text);
+
+    margin-bottom:12px;
+
+    line-height:1.8;
+
 }
 
+/* ==================================================
+                    CONTACTO
+================================================== */
 
-.card .card-img-top {
-    height: 300px; 
-    object-fit: cover; 
-    object-position: center top; 
-}
-/* ===========================
-        CONTACTO
-=========================== */
+.contacto{
 
-.cuerpo{
-    display:flex;
-    gap:30px;
-    align-items:flex-start;
-}
+    background:rgba(0,40,80,.45);
 
-.contacto_info,
-.formulario{
-    background:white;
-    padding:30px;
-    border-radius:8px;
-    box-shadow:0 2px 8px rgba(0,0,0,.1);
-    flex:1;
+    backdrop-filter:blur(12px);
+
+    border-radius:20px;
+
+    padding:40px;
+
+    box-shadow:var(--shadow);
+
 }
 
-.contacto_info h2,
-.formulario h2{
-    margin-bottom:20px;
-    color:#1e293b;
+.form-control{
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.18);
+
+    color:white;
+
+    border-radius:12px;
+
+    padding:12px;
+
 }
 
-.contacto_info p{
-    margin-bottom:10px;
+.form-control:focus{
+
+    background:rgba(255,255,255,.12);
+
+    color:white;
+
+    border-color:var(--secondary);
+
+    box-shadow:0 0 10px rgba(0,210,255,.4);
+
 }
 
-.nuestra_info .text-dark {
-  color: #ffffff !important;
+.form-control::placeholder{
+
+    color:#b7d8f8;
+
 }
 
-/* Campos del formulario estilizados para modo oscuro/translúcido */
-.form-control {
-  background-color: rgba(255, 255, 255, 0.1) !important;
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
-  color: #ffffff !important;
+.form-label{
+
+    color:white;
+
+    font-weight:500;
+
 }
 
-.form-control::placeholder {
-  color: rgba(255, 255, 255, 0.6) !important;
+textarea{
+
+    resize:none;
+
 }
 
-button:hover{
-    background:#1d4ed8;
+iframe{
+
+    width:100%;
+
+    border-radius:18px;
+
+    border:none;
+
 }
 
-/* ===========================
-        FOOTER
-=========================== */
+/* ==================================================
+                    FOOTER
+================================================== */
 
 footer{
-    background:#1e293b;
+
+    margin-top:80px;
+
+    background:rgba(0,31,63,.85)!important;
+
+    backdrop-filter:blur(12px);
+
     color:white;
-    padding:30px;
-    margin-top:40px;
+
 }
 
-.footer-titulo{
-    text-align:center;
-    margin-bottom:25px;
+footer h3,
+footer h5{
+
+    color:white;
+
+    margin-bottom:18px;
+
 }
 
-.footer-titulo h4{
-    font-size:24px;
+footer p,
+footer li{
+
+    color:var(--text);
+
 }
 
-.footer-columnas{
-    display:flex;
-    justify-content:space-around;
-    gap:30px;
-}
+footer ul{
 
-.footer-autores,
-.footer-contacto{
-    width:300px;
-}
-
-.footer-columnas h3{
-    margin-bottom:15px;
-}
-
-.footer-columnas ul{
     list-style:none;
+
+    padding-left:0;
+
 }
 
-.footer-columnas li{
-    margin-bottom:8px;
+footer li{
+
+    margin-bottom:10px;
+
 }
 
-.footer-columnas a{
+footer a{
+
+    color:var(--text);
+
+}
+
+footer a:hover{
+
     color:white;
-    text-decoration:none;
+
 }
 
-.footer-columnas a:hover{
-    color:#60a5fa;
+footer .bg-secondary{
+
+    background:#002850!important;
+
 }
 
-/* ===========================
-        ESTILOS GENERALES
-=========================== */
+/* ==================================================
+                ANIMACIONES
+================================================== */
 
-h2{
-    margin-bottom:15px;
+.card,
+.btn,
+.navbar,
+.article-quienes,
+.article-porque{
+
+    transition:.35s;
+
 }
 
-p{
-    line-height:1.7;
+.card:hover{
+
+    transform:translateY(-8px);
+
 }
 
-a{
-    transition:0.2s;
+.btn:hover{
+
+    transform:translateY(-2px);
+
 }
 
-img{
-    max-width:100%;
+/* ==================================================
+                    SCROLLBAR
+================================================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
 }
 
-/* Botón principal adaptado al brillo de la interfaz */
-.btn-primary {
-  background: linear-gradient(90deg, #00b4db, #0083b0) !important;
-  border: none !important;
-  color: #ffffff !important;
-  transition: opacity 0.2s ease;
+::-webkit-scrollbar-track{
+
+    background:#002850;
+
 }
 
-.imagen-quienes img{
-    width: 300px;
-    border-radius: 10px;
+::-webkit-scrollbar-thumb{
+
+    background:#0099ff;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#00d2ff;
+
+}
+
+/* ==================================================
+                    RESPONSIVE
+================================================== */
+
+@media(max-width:992px){
+
+    h1{
+
+        font-size:2.5rem;
+
+    }
+
+    h2{
+
+        font-size:1.8rem;
+
+    }
+
+    .navbar{
+
+        border-radius:25px;
+
+        margin:10px;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    body{
+
+        padding-top:95px;
+
+    }
+
+    h1{
+
+        font-size:2rem;
+
+    }
+
+    h2{
+
+        font-size:1.5rem;
+
+    }
+
+    .hero{
+
+        padding:40px 10px;
+
+    }
+
+    .carousel img{
+
+        height:300px;
+
+    }
+
+    .card-img-top{
+
+        height:200px;
+
+    }
+
+    .article-quienes,
+    .article-porque,
+    .contacto{
+
+        padding:25px;
+
+    }
+
+    footer{
+
+        text-align:center;
+
+    }
+
+}
+
+@media(max-width:576px){
+
+    h1{
+
+        font-size:1.8rem;
+
+    }
+
+    .lead{
+
+        font-size:1rem;
+
+    }
+
+    .btn{
+
+        width:100%;
+
+    }
+
+    .navbar-brand{
+
+        font-size:1rem;
+
+    }
+
+}
+
+/* ==================================================
+                    INPUTS
+================================================== */
+
+input,
+textarea,
+select{
+
+    width:100%;
+
+    padding:14px 18px;
+
+    border:1px solid rgba(255,255,255,.18);
+
+    border-radius:12px;
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+    font-size:1rem;
+
+    transition:.3s;
+
+}
+
+input::placeholder,
+textarea::placeholder{
+
+    color:#d0e1fd;
+
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+
+    outline:none;
+
+    border-color:#00d2ff;
+
+    background:rgba(255,255,255,.12);
+
+    box-shadow:0 0 12px rgba(0,210,255,.35);
+
+}
+
+label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    color:white;
+
+    font-weight:600;
+
+}
+
+textarea{
+
+    min-height:160px;
+
+    resize:vertical;
+
 }
