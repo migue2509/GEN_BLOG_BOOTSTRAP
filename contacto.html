@@ -38,53 +38,67 @@
   <!-- MAIN: contenido principal     -->
   <!-- Encargado: [Sebastian Cordoba]           -->
   <!-- ============================= -->
-  <main class="cuerpo">
+  <!-- <main class="cuerpo"> -->
+    <!-- <main class="container d-flex just-content-center align-items-center min-vh-100"> -->
+      <!-- <div class="container d-flex just-content-center align-items-center min-vh-100">  -->
+        <main class="container min-vh-100 d-flex align-items-center justify-content-center py-5">
+  <div class="d-flex flex-wrap align-items-stretch justify-content-center gap-5 w-100">
 
-    <article class="contacto_info">
-      <h2> ¿Como llegar a nuestro grupo? </h2>
-      <p> Operamos en la ciudad de medellin, puedes buscarnos en nuestra sede fisica, contactarnos por medio de nuestro
-        canales oficiales, o enviar una pregunta por medio del formulario. </p>
+    <!-- Tarjeta 1: Información de contacto -->
+    <article class="card border-0 shadow-lg rounded-4 overflow-hidden" style="width: 22rem;">
+      <div class="card-body p-4 d-flex flex-column bg-light">
+        <h2 class="h4 text-primary fw-bold mb-3">¿Cómo llegar a nuestro grupo?</h2>
+        <p class="text-muted small">Operamos en la ciudad de Medellín. Puedes buscarnos en nuestra sede física, contactarnos por medio de nuestros canales oficiales o enviar una pregunta mediante el formulario.</p>
 
-      <address class="nuestra_info">
-        <p> Sobreviviendo al bootcamp</p>
-        <p> <strong>Direccion: </strong>Carrera 48 No. 10 Sur - 55 </p>
-        <p> <strong>Correo electronico: </strong>SobreviviendoAlBootcamp@gmail.com</p>
-        <p> <strong>Numero de telefono: </strong>302-426-38-90</p>
-      </address>
+        <address class="nuestra_info mt-auto text-secondary small mb-0">
+          <p class="fw-bold text-dark mb-1">Sobreviviendo al bootcamp</p>
+          <p class="mb-1"><strong>Dirección:</strong> Carrera 48 No. 10 Sur - 55</p>
+          <p class="mb-1"><strong>Correo:</strong> SobreviviendoAlBootcamp@gmail.com</p>
+          <p class="mb-0"><strong>Teléfono:</strong> 302-426-38-90</p>
+        </address>
+      </div>
     </article>
 
-    <aside class="formulario">
-      <!-- Contenido secundario (opcional): datos extra, links relacionados, etc. -->
-      <form>
+    <!-- Tarjeta 2: Formulario -->
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden" style="width: 22rem;">
+      <aside class="card-body p-4 formulario d-flex flex-column bg-white">
+        <form class="form-container d-flex flex-column h-100"> 
 
-        <div>
-          <h2> Formulario de contacto </h2>
-        </div>
-        <div class="casillas_formulario">
-          <label for="nombre"> Nombre </label>
-          <input type="text" id="nombre" placeholder="nombre">
-        </div>
+          <div class="mb-3 text-center">
+            <h2 class="h4 text-primary fw-bold">Formulario de contacto</h2>
+          </div>
+          
+          <div class="mb-3 text-start">
+            <label for="exampleFormControlInput2" class="form-label fw-semibold small">Nombre</label>
+            <input type="text" class="form-control rounded-pill px-3" id="exampleFormControlInput2" placeholder="Tu nombre">
+          </div>
 
-        <div class="casillas_formulario">
-          <label for="telefono"> Telefono </label>
-          <input type="tel" id="telefono" placeholder="telefono">
-        </div>
+          <div class="mb-3 text-start">
+            <label for="exampleFormControlInput3" class="form-label fw-semibold small">Teléfono</label>
+            <input type="tel" class="form-control rounded-pill px-3" id="exampleFormControlInput3" placeholder="Tu teléfono">
+          </div>
 
-        <div class="casillas_formulario">
-          <label for="correo"> Correo </label>
-          <input type="email" id="correo" placeholder="correo">
-        </div>
+          <div class="mb-3 text-start">
+            <label for="exampleFormControlInput4" class="form-label fw-semibold small">Correo electrónico</label>
+            <input type="email" class="form-control rounded-pill px-3" id="exampleFormControlInput4" placeholder="nombre@example.com">
+          </div>
 
-        <div class="casillas_formulario">
-          <label for="mensaje"> Mensaje </label>
-          <textarea type="email" id="correo" placeholder="escribe aqui tu mensaje"></textarea>
-          <button type="submit">Enviar</button>
-        </div>
+          <div class="mb-3 text-start">
+            <label for="exampleFormControlTextarea1" class="form-label fw-semibold small">Mensaje</label>
+            <textarea class="form-control rounded-4 px-3" id="exampleFormControlTextarea1" rows="3" placeholder="Escribe tu mensaje..."></textarea>
+          </div>
 
-      </form>
-    </aside>
+          <div class="mt-auto pt-2">
+            <button type="submit" class="btn btn-primary w-100 rounded-pill py-2 fw-semibold shadow-sm">Enviar mensaje</button>
+          </div>
 
-  </main>
+        </form>
+      </aside>
+    </div>
+
+  </div>
+</main>
+  <!-- </div> -->
 
 
 
