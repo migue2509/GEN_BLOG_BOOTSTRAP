@@ -121,6 +121,111 @@ body {
 .text-muted, 
 .text-secondary {
   color: #d0e1fd !important;
+/* ===========================
+            FIGURE
+=========================== */
+
+figure{
+    margin-bottom:15px;
+}
+
+figure img{
+    width:130px;
+    height:130px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid #60a5fa;
+}
+
+figcaption{
+    margin-top:10px;
+    font-weight:bold;
+}
+
+/* ===========================
+        FOOTER DEL POST
+=========================== */
+
+article.post footer{
+    margin-top:20px;
+    padding-top:15px;
+    border-top:1px solid #ddd;
+}
+
+article.post footer p{
+    color:#2563eb;
+    font-size:14px;
+}
+
+/* ===========================
+        QUIENES SOMOS
+=========================== */
+
+.article-quienes,
+.article-porque{
+    background:white;
+    padding:30px;
+    margin-bottom:25px;
+    border-radius:8px;
+    box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+
+.parrafo-quienes,
+.parrafo-porque{
+    margin-bottom:15px;
+    text-align:justify;
+    line-height:1.7;
+}
+
+.titulo-porque,
+.titulo-conquefin{
+    margin:30px 0 15px;
+    color:#1e293b;
+}
+
+main ul{
+    margin-left:25px;
+    margin-top:15px;
+}
+
+main li{
+    margin-bottom:10px;
+    line-height:1.6;
+}
+
+
+.card .card-img-top {
+    height: 300px; 
+    object-fit: cover; 
+    object-position: center top; 
+}
+/* ===========================
+        CONTACTO
+=========================== */
+
+.cuerpo{
+    display:flex;
+    gap:30px;
+    align-items:flex-start;
+}
+
+.contacto_info,
+.formulario{
+    background:white;
+    padding:30px;
+    border-radius:8px;
+    box-shadow:0 2px 8px rgba(0,0,0,.1);
+    flex:1;
+}
+
+.contacto_info h2,
+.formulario h2{
+    margin-bottom:20px;
+    color:#1e293b;
+}
+
+.contacto_info p{
+    margin-bottom:10px;
 }
 
 .nuestra_info .text-dark {
