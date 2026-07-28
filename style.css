@@ -194,6 +194,12 @@ main li{
     line-height:1.6;
 }
 
+
+.card .card-img-top {
+    height: 300px; 
+    object-fit: cover; 
+    object-position: center top; 
+}
 /* ===========================
         CONTACTO
 =========================== */
